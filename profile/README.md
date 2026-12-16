@@ -1,62 +1,64 @@
-# Zandrix
+<p align="center">
+  <img src="https://github.com/ZandrixLabs.png" alt="Zandrix logo" height="140">
+</p>
 
-Hi, I'm King. Zandrix is where I build products that are more efficient,
-faster, and free.
+<h1 align="center">Zandrix</h1>
 
-Most software today asks for more — more RAM, a bigger GPU, a monthly
-subscription. I want the opposite. If something can run on the machine
-you already own, it should. If it can be fast without being heavy, it
-should be. And the people using it shouldn't have to pay for that.
+<p align="center">
+  We build products that are more efficient, faster, and free.
+</p>
 
-Right now there are two projects here, and they show what I mean in two
-very different ways.
+<p align="center">
+  <a href="https://github.com/ZandrixLabs/llmforge">llmforge</a>
+  ·
+  <a href="https://github.com/ZandrixLabs/zandp">ZandP</a>
+  ·
+  <a href="https://pypi.org/project/zandrix-llmforge/">PyPI</a>
+</p>
 
-## llmforge
+----
 
-[llmforge](https://github.com/ZandrixLabs/llmforge) runs large language
-models on ordinary hardware. It's built on PyTorch and works across CPU,
-CUDA GPUs, Apple MPS, and TPU, using models straight from Hugging Face.
+Hi, I'm King. Most software today asks for more — more RAM, a bigger
+GPU, a monthly subscription. Zandrix is where I build the opposite:
+software that does more with the machine you already own, runs fast
+without being heavy, and is free for the people using it.
 
-The part I care about most is the memory budget. Instead of loading a
-whole model into RAM at once, you say how much memory it may use —
-`memory_budget=2.0` for 2 GB — and llmforge streams the model's layers
-and experts from disk into that budget. We verified on real checkpoints
-that streamed answers match resident answers on all 570 MMLU questions we
-tested, so you trade some speed for a lot less memory without changing
-what the model says. There's also 4-bit and 8-bit quantization for making
-models smaller still.
+## Projects
 
-You can use it however fits your work: from Python code with
-`InferenceEngine`, from the command line, or through its OpenAI-style API
-server. It also has an RL self-improvement engine that critiques and
-refines its own answers without any fine-tuning. Install it with
-`pip install zandrix-llmforge`.
+**[llmforge](https://github.com/ZandrixLabs/llmforge)** — run large
+language models on ordinary hardware. Built on PyTorch for CPU, CUDA,
+MPS, and TPU, with Hugging Face models. Give it a memory budget like
+`memory_budget=2.0` and it streams the model's layers and experts from
+disk into that budget instead of loading everything into RAM — verified
+to give identical answers streamed and resident on 570 MMLU questions.
+Use it from Python code, the command line, or its OpenAI-style API
+server. `pip install zandrix-llmforge`
 
-I should be honest about where it came from: I started by cloning
-[mlx-lm](https://github.com/ml-explore/mlx-lm) from the MLX community and
-the Apple MLX team, then reworked it to run on PyTorch across all these
-devices instead of only Apple Silicon. A lot of the structure traces back
-to their work, and they deserve the credit for that foundation.
+llmforge started as a clone of
+[mlx-lm](https://github.com/ml-explore/mlx-lm) by the MLX community and
+the Apple MLX team, reworked to run on PyTorch across more hardware.
+Credit to them for the foundation.
 
-## ZandP
+**[ZandP](https://github.com/ZandrixLabs/zandp)** — a programming
+language built from scratch. Python-like syntax, but no Python, no C,
+and no assembler underneath: the first compiler was written by hand in
+x86-64 machine code and is 4,886 bytes. Version 0.1.0 compiles print,
+variables, if/else, while, and functions with recursion into standalone
+Linux executables. Next step is self-hosting — rewriting the compiler
+in ZandP itself.
 
-[ZandP](https://github.com/ZandrixLabs/zandp) is a programming language
-I'm building from scratch. The syntax looks like Python because I like
-how Python reads, but underneath there is no Python. There is no C
-either, and no assembler — the first compiler was written by hand in
-x86-64 machine code, byte by byte, and the whole compiler is 4,886 bytes.
+## Get involved
 
-Version 0.1.0 is out now. It has print, variables, arithmetic, if/else,
-while loops, and functions with recursion, and it compiles your program
-into a standalone Linux executable with nothing to install and no
-runtime. It's small and honest about its limits — integers only for now,
-no lists or classes yet. Next I want file reading and writing, then I'll
-rewrite the compiler in ZandP itself so the language can build itself.
-That's the part I'm most looking forward to.
+- Try a project and tell me what breaks — open an issue on its
+  repository. Bug reports with a small example are the most useful
+  thing you can send.
+- Questions about a project belong in that project's issues, so the
+  answer stays where the next person can find it.
+- Contributions are welcome. Each repository explains how it works and
+  how to run its tests.
 
 ## The idea
 
 Do more with less. Make it fast. Give it away free.
 
-That's the test for everything that ends up here. If you try any of it
-and something breaks, open an issue — I'd rather know.
+That's the test for everything that ends up here.
