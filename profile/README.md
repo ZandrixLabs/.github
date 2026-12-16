@@ -18,47 +18,60 @@
 
 ----
 
-Hi, I'm King. Most software today asks for more — more RAM, a bigger
-GPU, a monthly subscription. Zandrix is where I build the opposite:
-software that does more with the machine you already own, runs fast
-without being heavy, and is free for the people using it.
+Most software keeps asking for more. More RAM, a bigger GPU, another
+subscription. We'd rather go the other way: software that runs well on
+the machine you already have, doesn't waste resources, and doesn't cost
+anything to use. That's what the projects here are trying to do, each in
+its own way.
 
 ## Projects
 
-**[llmforge](https://github.com/ZandrixLabs/llmforge)** — run large
-language models on ordinary hardware. Built on PyTorch for CPU, CUDA,
-MPS, and TPU, with Hugging Face models. Give it a memory budget like
-`memory_budget=2.0` and it streams the model's layers and experts from
-disk into that budget instead of loading everything into RAM — verified
-to give identical answers streamed and resident on 570 MMLU questions.
-Use it from Python code, the command line, or its OpenAI-style API
-server. `pip install zandrix-llmforge`
+### llmforge
 
-llmforge started as a clone of
-[mlx-lm](https://github.com/ml-explore/mlx-lm) by the MLX community and
-the Apple MLX team, reworked to run on PyTorch across more hardware.
-Credit to them for the foundation.
+[llmforge](https://github.com/ZandrixLabs/llmforge) runs large language
+models on ordinary hardware. It's PyTorch-based, works on CPU, CUDA,
+MPS and TPU, and loads models from Hugging Face.
 
-**[ZandP](https://github.com/ZandrixLabs/zandp)** — a programming
-language built from scratch. Python-like syntax, but no Python, no C,
-and no assembler underneath: the first compiler was written by hand in
-x86-64 machine code and is 4,886 bytes. Version 0.1.0 compiles print,
-variables, if/else, while, and functions with recursion into standalone
-Linux executables. Next step is self-hosting — rewriting the compiler
-in ZandP itself.
+The feature we spend most of our time on is the memory budget. Instead
+of loading a whole model into RAM, you pass something like
+`memory_budget=2.0` and llmforge streams layers and experts from disk
+into that budget. It's slower than keeping everything resident — that's
+the trade — but the answers don't change: on the 570 MMLU questions we
+tested, streamed and resident output matched on every question. There's
+also 4/8-bit quantization, a CLI, an OpenAI-style API server, and an RL
+self-improvement engine that critiques and refines its own answers.
 
-## Get involved
+```
+pip install zandrix-llmforge
+```
 
-- Try a project and tell me what breaks — open an issue on its
-  repository. Bug reports with a small example are the most useful
-  thing you can send.
-- Questions about a project belong in that project's issues, so the
-  answer stays where the next person can find it.
-- Contributions are welcome. Each repository explains how it works and
-  how to run its tests.
+One thing worth knowing up front: llmforge started as a clone of
+[mlx-lm](https://github.com/ml-explore/mlx-lm) from the MLX community
+and the Apple MLX team. We reworked it to run on PyTorch across more
+hardware, but a lot of the structure is theirs and they deserve the
+credit for it.
 
-## The idea
+### ZandP
 
-Do more with less. Make it fast. Give it away free.
+[ZandP](https://github.com/ZandrixLabs/zandp) is a programming language
+we're building from scratch. The syntax looks like Python, but there's
+no Python under it, and no C or assembler either. The first compiler
+was written by hand in x86-64 machine code. It's 4,886 bytes.
 
-That's the test for everything that ends up here.
+0.1.0 is out. It handles print, variables, if/else, while loops and
+functions with recursion, and compiles to a standalone Linux executable
+— nothing to install, no runtime. It's small and the limitations are
+real: integers only, no lists or classes yet. The next step is file I/O
+so we can rewrite the compiler in ZandP itself.
+
+Docs: https://zandrixlabs.github.io/zandp/
+
+## Contributing
+
+Bug reports help a lot, especially small ones. If something breaks,
+open an issue on the project with the smallest example that shows it.
+Questions about a specific project belong in that project's issues too,
+so the answer stays where the next person can find it.
+
+Each repository explains how to run its tests. Patches that come with a
+test get reviewed faster, mostly because they're easier to trust.
