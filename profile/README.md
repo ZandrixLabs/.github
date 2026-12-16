@@ -1,37 +1,32 @@
 # ZandrixAI
 
-Building AI that runs on your own machine — offline by default, online only when a task truly needs it.
+Hi, I'm King. This is where I build the pieces of the AI assistant I have
+wanted for a long time — something like Jarvis, but mine. It should run on
+my own machine, work offline by default, and only go online when a task
+really needs it.
 
-ZandrixAI is where King builds the pieces of a personal AI assistant in the spirit of Jarvis: a local inference engine to think with, and a programming language built from scratch to build on.
+Two projects live here so far.
 
-## Projects
+[llmforge](https://github.com/ZandrixAI/llmforge) is the brain. It runs
+Hugging Face language models with PyTorch, and the part I care about most
+is that you don't need a huge machine for it. You give it a memory budget,
+like `memory_budget=2.0`, and it streams the model's layers and experts
+from disk into that budget instead of loading everything into RAM at once.
+You can use it from Python code or through its API server, whichever fits
+your app. Install it with `pip install zandrix-llmforge`.
 
-### llmforge
+I should be honest about where llmforge came from: I started by cloning
+[mlx-lm](https://github.com/ml-explore/mlx-lm) from the MLX community and
+replacing MLX with PyTorch, then kept building on top of it. Credit to
+them for the foundation.
 
-Run large language models on the hardware you already own. llmforge is a PyTorch inference engine for Hugging Face LLMs with a simple idea at its center: you set a memory budget, and the engine streams model layers and experts from disk into that budget instead of demanding everything fit in RAM or VRAM at once.
+[ZandP](https://github.com/ZandrixAI/zandp) is a programming language I'm
+building from scratch. The syntax looks like Python because I like how
+Python reads, but underneath there is no Python, no C, no assembler — the
+first compiler was written by hand in x86-64 machine code. The next step
+is to rewrite the compiler in ZandP itself, so the language can build
+itself.
 
-- Connect through code (`InferenceEngine` in Python) or through its OpenAI-style API server
-- Expert streaming for MoE models and dense layer streaming, selected by a float-GB `memory_budget`
-- CPU, CUDA, MPS, and TPU device support, with streamed weights cached in the chosen device's memory
-- 4-bit and 8-bit quantization
-
-Install: `pip install zandrix-llmforge`
-
-Repository: https://github.com/ZandrixAI/llmforge
-
-llmforge began as a port of [mlx-lm](https://github.com/ml-explore/mlx-lm) by the MLX community, with PyTorch swapped in for MLX. Credit to the MLX LM community for the foundation.
-
-### ZandP
-
-A Python-like programming language built from scratch — starting from hand-written machine code, with no other language underneath. The stage-0 compiler is hand-encoded x86-64 machine code; the next step is self-hosting, rewriting the compiler in ZandP itself.
-
-Repository: https://github.com/ZandrixAI/zandp
-
-## Vision
-
-A personal AI that belongs to its owner: local first, private by default, and honest about what it can and cannot do. Every project here is a piece of that — the engine, the language, and the assistant they power.
-
-## Contact
-
-- GitHub: https://github.com/ZandrixAI
-- PyPI: `zandrix-llmforge`
+That's the direction for everything here: local first, private by
+default, and honest about what works and what doesn't yet. If you try any
+of it and something breaks, open an issue — I'd rather know.
