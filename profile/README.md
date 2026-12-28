@@ -21,76 +21,101 @@
 
 ----
 
-Zandrix is an independent technology organization focused on research,
-engineering, and the development of innovative software and computing
-technologies. We create open-source projects, explore emerging
-technologies, and build software products designed to solve real-world
-problems. Our work spans artificial intelligence, systems engineering,
-programming languages, developer tools, and other areas of computing.
+We are Zandrix, an independent engineering organization. We build
+software from the ground up where we think the ground matters:
+a programming language whose first compiler was written by hand in
+machine code, a local inference engine for large language models,
+and the identity layer for a personal assistant we are building
+toward.
 
-We are starting with open-source projects. The long-term direction is
-broader: research and development, open-source development, engineering
-innovation, and commercial software and product development. We are
-young and small, and we say so plainly — two public projects today, no
-commercial products yet.
+We are small and early, and we would rather say that plainly than
+dress it up. There are no commercial products yet. What exists
+today is open source, released, and usable, and the long-term
+direction is broader than open source alone: research, engineering,
+and eventually commercial products built on the same work.
 
-Our mission is to research, engineer, and develop innovative
-technologies that make computing more capable, efficient, accessible,
-and useful.
+## What we have released
 
-## Projects
+### ZandP
+
+[ZandP](https://github.com/ZandrixLabs/zandp) is our programming
+language. The syntax will look familiar if you write Python. There
+is no Python under it, and no C or assembler either — the first
+compiler was written by hand in x86-64 machine code, 4,886 bytes.
+It compiles a `.zp` file to a standalone native executable for
+Linux, Windows, or macOS. Nothing to install at runtime.
+
+Latest release: **0.3.0**. The next release, 0.4.0, adds text,
+lists, dictionaries, and input, and is still unreleased while we
+finish verifying it across all six platform variants. After that
+comes file I/O, and then the compiler rewritten in ZandP itself.
+
+Docs: https://zandrixlabs.github.io/zandp/
 
 ### llmforge
 
-[llmforge](https://github.com/ZandrixLabs/llmforge) runs large language
-models on ordinary hardware. It is PyTorch-based, works on CPU, CUDA,
-MPS and TPU, and loads models from Hugging Face. Latest release:
-**0.2.1**.
+[llmforge](https://github.com/ZandrixLabs/llmforge) runs Hugging
+Face language models locally on PyTorch, from Python, a CLI, or an
+OpenAI-style HTTP server. The part we spend most time on is models
+that do not fit in memory: pass `memory_budget=2.0` and weights
+stream from disk through a 2 GB cache instead of loading resident.
+Slower, yes. The answers held up in our tests — streamed and
+resident output matched on all 570 MMLU questions we ran for
+Granite, Qwen3, and Qwen2.5.
 
-The feature we spend most of our time on is the memory budget. Instead
-of loading a whole model into RAM, you pass something like
-`memory_budget=2.0` and llmforge streams layers and experts from disk
-into that budget. It is slower than keeping everything resident — that
-is the trade — but the answers do not change: on the 570 MMLU
-questions we tested, streamed and resident output matched on every
-question. There is also 4/8-bit quantization, a CLI, and an
-OpenAI-style API server.
+Latest release: **0.3.0**.
 
 ```
 pip install zandrix-llmforge
 ```
 
-The package name is `zandrix-llmforge`; plain `llmforge` on PyPI
-belongs to someone else. Docs:
-https://zandrixlabs.github.io/llmforge/
+The package name matters: plain `llmforge` on PyPI belongs to
+someone else. Docs: https://zandrixlabs.github.io/llmforge/
 
 llmforge started as a clone of
-[mlx-lm](https://github.com/ml-explore/mlx-lm) from the MLX community
-and the Apple MLX team. We reworked it to run on PyTorch across more
-hardware, but a lot of the structure is theirs and they deserve the
-credit for it.
+[mlx-lm](https://github.com/ml-explore/mlx-lm) from the MLX
+community and the Apple MLX team, reworked by us to run on PyTorch
+across more hardware. Much of the structure is theirs and the
+credit is theirs too.
 
-### ZandP
+### persona
 
-[ZandP](https://github.com/ZandrixLabs/zandp) is a programming language
-we are building from scratch. The syntax looks like Python, but there
-is no Python under it, and no C or assembler either. The first compiler
-was written by hand in x86-64 machine code — 4,886 bytes. Latest
-release: **v0.2.0**, with compilers for Linux, Windows and macOS.
+[persona](https://github.com/ZandrixLabs/persona) is the Assistant
+DNA: one signed, encrypted `.dna` file that carries an assistant's
+trait genes — warmth, formality, humour, caution, and the rest —
+the way human DNA carries traits. A language model is the brain;
+this is the part that makes one assistant different from another.
+Training a genome needs no model and takes no user information.
+Facts about a user belong in memory, never in the DNA.
 
-The limitations are real: integers only, no lists, dicts or classes
-yet. The roadmap adds the features needed to rewrite the compiler in
-ZandP itself, then self-hosting. Docs:
-https://zandrixlabs.github.io/zandp/ — downloads for every variant are
-on the [Downloads page](https://zandrixlabs.github.io/downloads/).
+Latest release: **0.1.0**, early and synthetic-tested only. We say
+what it does not do yet in its README, including the privacy gate
+our optional adapter has not passed.
+
+```
+pip install zandrix-persona
+```
+
+## How we work
+
+`main` in each repository is exactly the released version. Work
+happens on `dev` through pull requests, tests run before merge, and
+documentation ships with the release it describes, not after it.
+Where something is unverified — a platform we have not run on, a
+gate we have not passed — the README says so. We would rather lose
+a little shine than have someone build on a claim we have not
+checked.
 
 ## Contributing
 
-Bug reports help a lot, especially small ones. If something breaks,
-open an issue on the project with the smallest example that shows it,
-or reach us through the
-[contact page](https://zandrixlabs.github.io/contact/) — email gets a
-ticket confirmation and a follow-up when the issue is resolved.
+Bug reports help, especially small ones. If something breaks, open
+an issue on that project with the smallest example that shows it.
+Pull requests are welcome: we read the whole diff, run our tests,
+and merge into `dev` when the change fits. If it does not fit, we
+will say why specifically.
+
+Questions that are not bugs can go through the
+[contact page](https://zandrixlabs.github.io/contact/).
 
 ## License
 
